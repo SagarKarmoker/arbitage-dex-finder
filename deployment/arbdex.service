@@ -1,0 +1,17 @@
+[Unit]
+Description=Arbitrage Dashboard Service
+After=network.target redis.service
+Requires=redis.service
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/arbdex
+Environment="PATH=/opt/arbdex/venv/bin"
+ExecStart=/opt/arbdex/venv/bin/gunicorn --bind 127.0.0.1:5000 --workers 4 --worker-class eventlet -m 007 app:app
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
